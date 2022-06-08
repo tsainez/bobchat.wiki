@@ -1,4 +1,3 @@
-# OpenBSD Deployment
 This page covers how to access the [OpenBSD](https://www.openbsd.org) Deployment on one of our private servers. 
 
 This can only be done if you are authorized via RSA.
