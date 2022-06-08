@@ -3,6 +3,8 @@ Welcome to the Bobchat wiki!
 ## Features
 Bobchat 🧶 is an interactive Reddit-like social media website where users can make posts in dens (communities), and can like and comment on posts. They can even make all new dens to follow and share with friends! Users are also provided with a personalized feed, showing them only relevant posts from dens they follow. 
 
+![An example personalized feed.](images/feed-example.png)
+
 ## Front-end
 The front-end is handled by Flask.
 
