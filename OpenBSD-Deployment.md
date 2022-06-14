@@ -25,7 +25,8 @@ This can only be done if you are authorized via RSA.
 4. Host the server through `uwsgi`::
 
    ```
-   cd /var/www/bobchat 
+   cd /var/www/bobchat
+   git pull
    uwsgi --fastcgi-socket localhost:3031 --wsgi-file wsgi.py --callable app
    ```
-note: uwsgi will need permission to edit data under `/var/www` if appropriate. In our case it is simply ran with root privileges which I'm sure is not the safest solution so feel free to give any recommendations.
+note: `uwsgi` and `git pull` both need to be able to edit data under `/var/www/`. The approach we took to address this is simply run everything as `su` which is likely a terrible solution so if you have any suggestion feel free to reach out and thanks in advance.
