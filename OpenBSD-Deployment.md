@@ -28,3 +28,4 @@ This can only be done if you are authorized via RSA.
    cd /var/www/bobchat 
    uwsgi --fastcgi-socket localhost:3031 --wsgi-file wsgi.py --callable app
    ```
+note: uwsgi will need permission to edit data under `/var/www` if appropriate.
