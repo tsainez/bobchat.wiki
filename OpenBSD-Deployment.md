@@ -2,6 +2,29 @@ This page covers how to access the [OpenBSD](https://www.openbsd.org) Deployment
 
 This can only be done if you are authorized via RSA.
 
+## Setup (httpd.conf)
+
+1. Create or open `/etc/httpd.conf`
+2. This section below listens to port 80 for http requests and will forward them to another socket which `uwsgi` will listen on.
+```
+server "default" {
+        listen on 0.0.0.0 port 80
+        fastcgi socket tcp 127.0.0.1 3031
+}
+```
+3. If you plan on using ssl for https add something like the following.
+```
+server "ssl" {
+        listen on 0.0.0.0 tls port 443
+        tls {
+                key "/etc/ssl/private/bobchat.key"
+                certificate "/etc/ssl/private/bobchat.crt"
+        }
+        fastcgi socket tcp 127.0.0.1 3031
+}
+```
+4. See also man httpd.conf(5), man httpd(8)
+
 ## Instructions
 1. Access the server via `ssh`.
 2. Attach to (or create) a session::
